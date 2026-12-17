@@ -7,6 +7,8 @@ const { prisma } = require('./config/prisma');
 const asyncHandler = require('./utils/asyncHandler');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const authRoutes = require('./modules/auth/auth.routes');
+const categoryRoutes = require('./modules/categories/category.routes');
+const eventRoutes = require('./modules/events/event.routes');
 
 const app = express();
 
@@ -54,6 +56,8 @@ app.get(
 );
 
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/events', eventRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
