@@ -6,6 +6,7 @@ const env = require('./config/env');
 const { prisma } = require('./config/prisma');
 const asyncHandler = require('./utils/asyncHandler');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
+const authRoutes = require('./modules/auth/auth.routes');
 
 const app = express();
 
@@ -51,6 +52,8 @@ app.get(
     });
   })
 );
+
+app.use('/api/v1/auth', authRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
