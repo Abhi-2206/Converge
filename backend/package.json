@@ -1,0 +1,13 @@
+{
+  "name": "converge-backend",
+  "version": "1.0.0",
+  "description": "Shared REST API for Converge event discovery and ticket booking platform",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
