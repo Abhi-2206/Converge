@@ -1,36 +1,25 @@
-export function ConvergeLogo({ className = 'w-8 h-8' }) {
+export function ConvergeLogo({ className = 'w-8 h-8', darkSurface = false }) {
   return (
     <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
-      <rect width="36" height="36" rx="10" fill="url(#convergeLogoGrad)" fillOpacity="0.16" />
       <rect
-        x="0.75"
-        y="0.75"
-        width="34.5"
-        height="34.5"
-        rx="9.25"
-        stroke="url(#convergeLogoGrad)"
-        strokeOpacity="0.55"
-        strokeWidth="1.5"
+        width="36"
+        height="36"
+        rx="9"
+        fill={darkSurface ? '#FFFFFF' : '#09090B'}
       />
       <path
-        d="M11 11.5C14.8 11.5 17 14.5 18 18C19 14.5 21.2 11.5 25 11.5"
-        stroke="#FF5A36"
-        strokeWidth="2.3"
+        d="M10.5 11.5C14.6 11.5 16.8 14.4 18 18C19.2 14.4 21.4 11.5 25.5 11.5"
+        stroke="#0052FF"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
       <path
-        d="M11 24.5C14.8 24.5 17 21.5 18 18C19 21.5 21.2 24.5 25 24.5"
-        stroke="#F5F3EE"
-        strokeWidth="2.3"
+        d="M10.5 24.5C14.6 24.5 16.8 21.6 18 18C19.2 21.6 21.4 24.5 25.5 24.5"
+        stroke={darkSurface ? '#09090B' : '#FFFFFF'}
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <circle cx="18" cy="18" r="2.3" fill="#FF5A36" />
-      <defs>
-        <linearGradient id="convergeLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FF5A36" />
-          <stop offset="1" stopColor="#7C5CFF" />
-        </linearGradient>
-      </defs>
+      <circle cx="18" cy="18" r="2.4" fill="#0052FF" />
     </svg>
   );
 }
@@ -94,19 +83,6 @@ export function QrCodeIcon({ className = 'w-5 h-5' }) {
       <rect x="14" y="3" width="7" height="7" rx="1.2" />
       <rect x="3" y="14" width="7" height="7" rx="1.2" />
       <path strokeLinecap="round" d="M14 14h3v3h-3zM19 14h2M14 19h2M18 19h3v2" />
-    </svg>
-  );
-}
-
-export function SparklesIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={className}>
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"
-      />
-      <path strokeLinecap="round" d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
     </svg>
   );
 }

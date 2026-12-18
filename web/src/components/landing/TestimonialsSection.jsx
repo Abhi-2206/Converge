@@ -1,4 +1,9 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TESTIMONIALS } from '../../data/landingData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PLATFORM_STATS = [
   { value: '140K+', label: 'Digital Passes Issued' },
@@ -7,49 +12,82 @@ const PLATFORM_STATS = [
 ];
 
 export default function TestimonialsSection() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.testimonial-card', {
+        y: 32,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.testimonials-grid',
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative border-t border-white/8 bg-[#07070b] py-24 sm:py-28">
+    <section
+      ref={sectionRef}
+      className="relative border-t border-zinc-200 bg-white py-24 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-zinc-200 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono-meta text-xs tracking-widest text-[#ff5a36] uppercase">
-              Social Proof
+            <p className="font-mono-meta text-xs font-semibold tracking-widest text-[#0052ff] uppercase">
+              05 / Social Proof
             </p>
-            <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-[#f5f3ee] sm:text-4xl">
+            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#09090b] sm:text-4xl">
               Trusted by collectives, summits & attendees
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 gap-6 border-t border-white/10 pt-6 lg:border-t-0 lg:pt-0">
+          <div className="grid grid-cols-3 gap-6">
             {PLATFORM_STATS.map((stat) => (
               <div key={stat.label}>
-                <p className="font-display text-2xl font-bold text-[#f5f3ee] sm:text-3xl">
+                <p className="font-display text-2xl font-extrabold text-[#09090b] sm:text-3xl">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-xs text-[#9b9ba6]">{stat.label}</p>
+                <p className="mt-1 text-xs text-zinc-500">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((item) => (
+        <div className="testimonials-grid mt-12 grid gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((item, idx) => (
             <figure
               key={item.author}
-              className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d15] p-7"
+              className="testimonial-card flex flex-col justify-between rounded-2xl border border-zinc-200 bg-[#f5f7fb] p-7 transition-colors duration-300 hover:border-[#09090b] hover:bg-white"
             >
               <div>
-                <span className="font-mono-meta inline-block rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-[#ff8a65]">
-                  {item.metric}
-                </span>
-                <blockquote className="mt-5 text-sm leading-relaxed text-[#d6d4de]">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-meta inline-block rounded-full border border-[#0052ff]/25 bg-[#0052ff]/10 px-3 py-1 text-[11px] font-semibold text-[#0052ff]">
+                    {item.metric}
+                  </span>
+                  <span className="font-mono-meta text-xs font-bold text-zinc-300">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <blockquote className="mt-5 text-sm leading-relaxed text-zinc-700">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <figcaption className="mt-7 border-t border-white/8 pt-4">
-                <p className="font-display text-sm font-bold text-[#f5f3ee]">{item.author}</p>
-                <p className="mt-0.5 text-xs text-[#9b9ba6]">{item.role}</p>
+              <figcaption className="mt-7 border-t border-zinc-200 pt-4">
+                <p className="font-display text-sm font-bold text-[#09090b]">{item.author}</p>
+                <p className="mt-0.5 text-xs text-zinc-500">{item.role}</p>
               </figcaption>
             </figure>
           ))}

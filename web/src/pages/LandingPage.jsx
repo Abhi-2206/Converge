@@ -12,7 +12,7 @@ export default function LandingPage() {
   const [searchFilter, setSearchFilter] = useState({ query: '', city: 'All Cities' });
 
   return (
-    <div className="min-h-screen bg-[#07070b] text-[#f5f3ee]">
+    <div className="min-h-screen bg-white text-[#09090b]">
       <Navbar />
       <main>
         <HeroSection onQuickSearch={setSearchFilter} />

@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-3' : 'py-5'
+        isScrolled ? 'py-2.5' : 'py-4'
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -41,15 +41,18 @@ export default function Navbar() {
           aria-label="Primary navigation"
           className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
             isScrolled
-              ? 'glass-panel shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-              : 'border border-white/10 bg-[#0b0b12]/55 backdrop-blur-md'
+              ? 'border border-zinc-200 bg-white/92 shadow-[0_10px_30px_rgba(9,9,11,0.07)] backdrop-blur-md'
+              : 'border border-zinc-200/80 bg-white/80 backdrop-blur-sm'
           }`}
         >
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="group flex items-center gap-3">
             <ConvergeLogo className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" />
-            <span className="font-display text-lg font-bold tracking-tight text-[#f5f3ee]">
-              Converge
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-lg font-extrabold tracking-tight text-[#09090b]">
+                Converge
+              </span>
+              <span className="hidden h-1.5 w-1.5 rounded-full bg-[#0052ff] sm:inline-block" />
+            </div>
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -58,9 +61,10 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm font-medium text-[#b8b7c2] transition-colors hover:text-[#f5f3ee]"
+                className="group relative py-1 text-sm font-medium text-zinc-600 transition-colors hover:text-[#09090b]"
               >
                 {item.label}
+                <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#0052ff] transition-transform duration-200 group-hover:scale-x-100" />
               </a>
             ))}
           </div>
@@ -68,14 +72,14 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 md:flex">
             <Link
               to="/login"
-              className="rounded-xl px-4 py-2 text-sm font-medium text-[#d6d4de] transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-xl px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#09090b]"
             >
               Sign in
             </Link>
             <a
               href="#featured-events"
               onClick={(e) => handleNavClick(e, '#featured-events')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#ff5a36] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,90,54,0.3)] transition-all hover:bg-[#ff6d4d] hover:shadow-[0_10px_28px_rgba(255,90,54,0.45)]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0052ff] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#0040cc]"
             >
               Explore Events
               <ArrowRightIcon className="h-4 w-4" />
@@ -86,37 +90,37 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex items-center justify-center rounded-xl border border-white/10 p-2 text-[#f5f3ee] md:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-zinc-200 p-2 text-[#09090b] md:hidden"
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </nav>
 
         {mobileOpen && (
-          <div className="glass-panel mt-2 rounded-2xl p-4 md:hidden">
-            <div className="flex flex-col gap-2">
+          <div className="mt-2 rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg md:hidden">
+            <div className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#d6d4de] hover:bg-white/5 hover:text-white"
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-[#09090b]"
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
+              <div className="mt-2 flex flex-col gap-2 border-t border-zinc-200 pt-3">
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl border border-white/10 px-4 py-2.5 text-center text-sm font-medium text-[#f5f3ee]"
+                  className="rounded-xl border border-zinc-200 px-4 py-2.5 text-center text-sm font-medium text-[#09090b]"
                 >
                   Sign in
                 </Link>
                 <a
                   href="#featured-events"
                   onClick={(e) => handleNavClick(e, '#featured-events')}
-                  className="rounded-xl bg-[#ff5a36] px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="rounded-xl bg-[#0052ff] px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Explore Events
                 </a>

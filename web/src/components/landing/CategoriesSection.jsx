@@ -16,15 +16,15 @@ export default function CategoriesSection() {
 
     const ctx = gsap.context(() => {
       gsap.from('.category-tile', {
-        y: 24,
+        y: 28,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: 'power2.out',
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
+          trigger: '.categories-matrix',
+          start: 'top 82%',
           once: true,
         },
       });
@@ -37,48 +37,51 @@ export default function CategoriesSection() {
     <section
       id="categories"
       ref={sectionRef}
-      className="relative border-t border-white/8 bg-[#090910] py-24 sm:py-28"
+      className="relative border-t border-zinc-200 bg-[#f5f7fb] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono-meta text-xs tracking-widest text-[#ff5a36] uppercase">
-            Explore by Category
+          <p className="font-mono-meta text-xs font-semibold tracking-widest text-[#0052ff] uppercase">
+            02 / Explore by Category
           </p>
-          <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-[#f5f3ee] sm:text-4xl">
-            Every gathering, one shared pulse
+          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#09090b] sm:text-4xl">
+            Every gathering, one structured pulse
           </h2>
-          <p className="mt-4 text-base text-[#9b9ba6]">
-            From high-voltage warehouse sets to intimate engineering salons—filter events built for
-            real connection.
+          <p className="mt-4 text-base text-zinc-600">
+            From high-capacity warehouse concerts to focused 30-seat engineering labs—browse events
+            organized with clarity.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Crisp hairline matrix */}
+        <div className="categories-matrix mt-12 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((category) => (
             <Link
               key={category.slug}
               to={`/events?category=${category.slug}`}
-              className="category-tile group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e17] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff5a36]/40 hover:bg-[#12121d]"
+              className="category-tile group relative flex flex-col justify-between bg-white p-7 transition-colors duration-300 hover:bg-[#09090b]"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono-meta text-xs font-semibold text-[#ff5a36]">
-                  {category.glyph}
-                </span>
-                <span className="font-mono-meta rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-[#9b9ba6]">
-                  {category.count}
-                </span>
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-meta text-xs font-bold text-[#0052ff] transition-colors group-hover:text-[#60a5fa]">
+                    {category.glyph}
+                  </span>
+                  <span className="font-mono-meta rounded-full border border-zinc-200 bg-[#f5f7fb] px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
+                    {category.count}
+                  </span>
+                </div>
+
+                <h3 className="font-display mt-7 text-xl font-bold text-[#09090b] transition-colors group-hover:text-white">
+                  {category.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600 transition-colors group-hover:text-zinc-300">
+                  {category.description}
+                </p>
               </div>
 
-              <h3 className="font-display mt-6 text-xl font-bold text-[#f5f3ee] transition-colors group-hover:text-white">
-                {category.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9b9ba6]">
-                {category.description}
-              </p>
-
-              <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#d6d4de] transition-colors group-hover:text-[#ff8a65]">
+              <div className="mt-8 inline-flex items-center gap-1.5 text-xs font-semibold text-[#09090b] transition-colors group-hover:text-[#60a5fa]">
                 Explore category
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5" />
               </div>
             </Link>
           ))}
